@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>お子さまの伸ばし方タイプ診断</title>
+<style>
+  /* ============ 基本設計：紺×金の高級感／スマホ優先 ============ */
+  :root{
+    --navy:#0d1526; --navy2:#152238; --gold:#c9a44c; --gold2:#e6c76a;
+    --cream:#faf8f3; --white:#ffffff; --text:#1c2333; --muted:#5a6478;
+    --red:#c0392b; --line:#e5e0d4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic Medium","Yu Gothic",-apple-system,sans-serif;
+    background:#fdfbf5; color:var(--text); line-height:1.9; font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:520px;margin:0 auto;}
+  .serif{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;}
+  .hidden{display:none!important;}
+  strong{font-weight:700;}
+  .gold{color:var(--gold);}
+  .em{background:linear-gradient(transparent 60%, rgba(201,164,76,.55) 60%);font-weight:700;}
+
+  /* 「ここだけ読めばOK」抜き出しブロック */
+  .key{
+    text-align:center;font-weight:900;font-size:18px;line-height:1.85;
+    margin:30px 0;padding:20px 12px;
+    border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);
+    color:var(--navy);
+  }
+  .key .kx{font-size:22px;color:#a8842f;display:inline-block;margin-top:4px;}
+  .on-navy .key{color:#fff;}
+  .on-navy .key .kx{color:var(--gold2);}
+
+  /* ============ セクション共通 ============ */
+  .sec{padding:44px 22px;}
+  .sec.on-navy{background:var(--navy);color:#f2efe6;}
+  .sec.on-white{background:var(--white);}
+  .sec.on-cream{background:var(--cream);}
+  .sec-label{
+    display:inline-block;font-size:12px;letter-spacing:.18em;color:var(--gold);
+    border:1px solid var(--gold);padding:3px 14px;border-radius:99px;margin-bottom:14px;font-weight:600;
+  }
+  h2.sec-title{font-size:22px;line-height:1.5;margin-bottom:18px;font-weight:800;}
+  .on-navy h2.sec-title{color:#fff;}
+  .divider-gold{width:44px;height:3px;background:var(--gold);margin:0 0 22px;}
+  p.body{margin-bottom:1.2em;}
+
+  /* ===== 大友式（明るい面）: 帯見出し・大きめ本文・赤太字 ===== */
+  .on-cream h2.sec-title,.on-white h2.sec-title{
+    background:var(--navy);color:#fff;text-align:center;
+    padding:13px 12px;border-radius:10px;font-size:20px;line-height:1.6;
+  }
+  .on-cream .divider-gold,.on-white .divider-gold{display:none;}
+  .on-cream p.body,.on-white p.body{font-size:17px;}
+  .on-cream p.body strong,.on-white p.body strong{color:var(--red);}
+  .on-cream .key .kx,.on-white .key .kx{color:var(--red);}
+
+  /* ===== 大友式グラフィックパーツ ===== */
+  /* スタンプ見出し */
+  .stamp{display:flex;justify-content:center;gap:7px;margin:0 0 16px;}
+  .stamp span{
+    background:#fff;border:3px solid var(--red);color:var(--red);
+    font-weight:900;font-size:27px;line-height:1;padding:9px 5px;border-radius:6px;
+  }
+  /* 数字ドン */
+  .bignum{text-align:center;margin:14px 0;font-weight:900;}
+  .bignum .n{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:62px;color:var(--red);line-height:1.1;letter-spacing:-.02em;}
+  .bignum .u{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:24px;color:var(--red);font-weight:800;}
+  .bignum .t{font-size:16px;color:var(--text);display:block;line-height:1.7;}
+  .on-navy .bignum .n,.on-navy .bignum .u{color:var(--gold2);}
+  .on-navy .bignum .t{color:#f2efe6;}
+  /* キーワード枠（答えの看板） */
+  .kwbox{
+    border:3px solid var(--text);background:#fff;text-align:center;
+    padding:16px 10px;margin:20px 0;font-weight:900;font-size:25px;line-height:1.6;color:var(--text);
+  }
+  .kwbox .r{color:var(--red);}
+  /* 理由は…の円 */
+  .reason-circle{
+    width:104px;height:104px;border-radius:50%;background:var(--navy);color:#fff;
+    display:flex;align-items:center;justify-content:center;margin:24px auto;
+    font-weight:800;font-size:16px;
+  }
+  /* 変化の矢印 */
+  .beforeafter{
+    display:flex;align-items:baseline;justify-content:center;gap:8px;
+    font-weight:900;font-size:19px;margin:10px 0;color:var(--text);
+  }
+  .beforeafter .arrow{color:var(--red);font-size:24px;}
+  .beforeafter .after{color:var(--red);font-size:24px;}
+  /* 特典バナー */
+  .tk-banner{
+    background:linear-gradient(135deg,#b03427,#d9503f);color:#fff;text-align:center;
+    border-radius:10px;padding:16px 12px;margin:4px 0 18px;font-weight:900;font-size:24px;
+    box-shadow:0 4px 14px rgba(0,0,0,.3);
+  }
+  .tk-banner .n{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:54px;line-height:1;margin-right:4px;vertical-align:-5px;}
+  /* FVポジション（黒ゴシック＋枠） */
+  .fv-lead{text-align:center;font-weight:900;font-size:20px;color:var(--text);margin:28px 0 2px;line-height:1.8;}
+  /* ＼下のボタンをタップ／＋跳ねる矢印 */
+  .tap-guide{text-align:center;font-weight:800;font-size:14.5px;margin:20px 0 4px;color:var(--text);}
+  .on-navy .tap-guide{color:#fff;}
+  .tap-guide .tap-arrow{
+    display:block;font-size:24px;color:var(--red);line-height:1.2;margin-top:2px;
+    animation:tapbounce 1s ease-in-out infinite;
+  }
+  .on-navy .tap-guide .tap-arrow{color:var(--gold2);}
+  @keyframes tapbounce{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+  @media (prefers-reduced-motion: reduce){.tap-guide .tap-arrow{animation:none;}}
+  /* 目次チップ */
+  .toc-chips{display:flex;flex-direction:column;gap:8px;}
+  .toc-chip{
+    background:var(--navy);color:#fff;border-radius:8px;padding:11px 14px;
+    font-weight:800;font-size:14.5px;display:flex;gap:12px;align-items:center;
+    box-shadow:0 2px 6px rgba(13,21,38,.15);
+  }
+  .toc-chip .no{color:var(--gold2);font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:900;font-size:17px;}
+  /* 特徴カードリスト */
+  .card-list li{
+    background:#fff;border:1.5px solid #e2dbc8;border-radius:10px;
+    margin-bottom:10px;padding:12px 12px 12px 40px;font-weight:600;
+    box-shadow:0 2px 6px rgba(13,21,38,.05);
+  }
+  .card-list li:before{left:13px;color:var(--red);}
+  .card-list li:last-child{border-bottom:1.5px solid #e2dbc8;}
+  /* NGは✗マーク */
+  .ng-box ul.list li:before{content:"✗";color:var(--red);}
+  /* 実績スタットカード */
+  .stats{display:flex;gap:8px;margin:16px 0 20px;}
+  .stat{flex:1;background:#fff;border:2px solid var(--navy);border-radius:10px;text-align:center;padding:13px 4px 11px;}
+  .stat .sn{display:block;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:31px;font-weight:900;color:var(--red);line-height:1.15;}
+  .stat .sn small{font-size:15px;}
+  .stat .sl{display:block;font-size:11px;font-weight:700;color:var(--text);line-height:1.55;margin-top:4px;}
+  /* 2つの未来の対比 */
+  .vs-wrap{margin:20px 0;}
+  .vs-card{border-radius:12px;padding:15px 16px;margin-bottom:10px;}
+  .vs-card h4{font-size:16px;margin-bottom:6px;}
+  .vs-card p{font-size:14.5px;line-height:1.85;}
+  .vs-bad{background:rgba(192,57,43,.16);border:1.5px solid rgba(192,57,43,.65);}
+  .vs-bad h4{color:#f0a89e;}
+  .vs-good{background:rgba(201,164,76,.13);border:1.5px solid var(--gold);}
+  .vs-good h4{color:var(--gold2);}
+  ul.list{list-style:none;margin:14px 0 18px;}
+  ul.list li{padding:9px 0 9px 30px;position:relative;border-bottom:1px dashed var(--line);}
+  ul.list li:before{content:"✓";position:absolute;left:4px;color:var(--gold);font-weight:700;}
+  .on-navy ul.list li{border-bottom-color:rgba(255,255,255,.15);}
+
+  /* ============ CTAボタン ============ */
+  .cta-btn{
+    display:block;width:100%;text-align:center;text-decoration:none;
+    background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 55%,var(--gold) 100%);
+    color:var(--navy);font-weight:800;font-size:17px;line-height:1.5;
+    padding:18px 16px;border-radius:14px;border:none;cursor:pointer;
+    box-shadow:0 6px 20px rgba(201,164,76,.35);
+    transition:transform .15s ease;
+  }
+  .cta-btn:active{transform:scale(.98);}
+  .cta-sub{text-align:center;font-size:12.5px;color:var(--muted);margin-top:10px;}
+  .on-navy .cta-sub{color:#cfc8b4;}
+
+  /* ============ FV（大友式・明るい面） ============ */
+  #screen-start .voice{
+    background:#fff;border-left:4px solid var(--red);
+    padding:12px 16px;border-radius:0 10px 10px 0;margin-bottom:12px;
+    font-size:16px;color:var(--text);font-weight:700;
+    box-shadow:0 2px 8px rgba(13,21,38,.06);
+  }
+  .fv-position{
+    text-align:center;margin:30px 0;font-size:18px;line-height:2;color:#fff;font-weight:800;
+    background:var(--navy);border-radius:12px;padding:20px 14px;
+  }
+  .fv-position .gold{color:var(--gold2);}
+  .fv-title{
+    text-align:center;color:#a8842f;font-size:13px;letter-spacing:.25em;margin-bottom:6px;font-weight:700;
+  }
+  h1.fv-h1{
+    text-align:center;color:var(--navy);font-size:31px;line-height:1.45;font-weight:900;margin-bottom:10px;
+  }
+  .fv-q{text-align:center;color:var(--muted);font-size:15.5px;margin-bottom:26px;font-weight:600;}
+  .chars{display:flex;justify-content:center;gap:12px;margin:8px 0 6px;}
+  .char-c{
+    width:74px;height:74px;border-radius:50%;
+    background:#1b2a45;border:2px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;font-size:38px;
+    overflow:hidden;
+  }
+  .char-c img{width:88%;height:88%;object-fit:contain;}
+  .chars-cap{text-align:center;font-size:13.5px;color:var(--muted);margin-bottom:26px;font-weight:600;}
+  .fv-benefit{
+    background:#fff;border:2px solid var(--navy);
+    border-radius:14px;padding:20px 18px;margin-bottom:26px;color:var(--text);font-size:16px;
+  }
+  .fv-benefit .big{font-size:17.5px;font-weight:800;color:var(--red);}
+
+  /* ============ 質問画面（明るい面） ============ */
+  #screen-quiz{background:#fdfbf5;min-height:100vh;}
+  .q-progress-wrap{padding:26px 22px 0;}
+  .q-count{color:var(--navy);font-weight:800;font-size:14px;letter-spacing:.1em;margin-bottom:8px;}
+  .q-bar{height:8px;background:#e8e2d2;border-radius:99px;overflow:hidden;}
+  .q-bar-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0%;transition:width .3s ease;}
+  .q-text{color:var(--navy);font-size:19px;font-weight:800;line-height:1.7;padding:26px 22px 10px;}
+  .q-opts{padding:8px 22px 40px;}
+  .q-opt{
+    display:block;width:100%;text-align:left;background:var(--white);
+    border:2px solid #ddd6c4;border-radius:14px;padding:16px 16px;margin-bottom:12px;
+    font-size:15.5px;line-height:1.75;color:var(--text);cursor:pointer;font-weight:600;
+    box-shadow:0 2px 6px rgba(13,21,38,.05);
+    transition:border-color .12s ease, transform .12s ease;
+  }
+  .q-opt:active{transform:scale(.99);border-color:var(--gold);}
+  .q-back{background:none;border:none;color:#998;font-size:13px;padding:10px 22px;cursor:pointer;}
+
+  /* ============ 結果ページ ============ */
+  .r-hero{background:var(--navy);color:#fff;text-align:center;padding:46px 22px 40px;}
+  .r-hero .r-lead{font-size:13px;letter-spacing:.2em;color:var(--gold2);margin-bottom:14px;font-weight:600;}
+  .r-char{width:230px;max-width:70vw;margin:0 auto 14px;}
+  .r-char img{width:100%;height:auto;display:block;}
+  .r-typename{font-size:30px;font-weight:900;margin-bottom:12px;}
+  .r-typename .tn{color:var(--gold2);}
+  .r-desc{font-size:15px;color:#e8e3d5;line-height:2;margin-bottom:24px;text-align:left;}
+  .r-nobi{
+    background:rgba(201,164,76,.12);border:1px solid var(--gold);border-radius:14px;
+    padding:18px;margin-bottom:6px;
+  }
+  .r-nobi .nb-label{font-size:14px;color:var(--gold2);letter-spacing:.12em;font-weight:700;}
+  .r-nobi .nb-label:before{content:"＼ ";}
+  .r-nobi .nb-label:after{content:" ／";}
+  .r-nobi .nb-val{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:76px;font-weight:900;color:#fff;line-height:1.15;}
+  .r-nobi .nb-val small{font-size:30px;color:var(--gold2);}
+  .r-nobi .nb-note{font-size:13px;color:#e8e3d5;line-height:1.8;margin-top:6px;}
+
+  .toc{background:#fff;padding:26px 22px;color:var(--text);border-bottom:1px solid var(--line);}
+  .toc h3{font-size:14px;color:#a8842f;letter-spacing:.15em;margin-bottom:12px;font-weight:800;}
+  .toc ol{margin-left:1.4em;font-size:15px;font-weight:600;}
+  .toc li{padding:3px 0;}
+
+  .ng-box{background:#faf4f2;border:1px solid #e8cfc9;border-radius:12px;padding:16px;margin:14px 0;}
+  .ng-box h4{color:var(--red);font-size:15px;margin-bottom:8px;}
+  .ok-box{background:#f4f8f4;border:1px solid #cfe0cf;border-radius:12px;padding:16px;margin:14px 0;}
+  .ok-box h4{color:#2e6b3e;font-size:15px;margin-bottom:8px;}
+  .plain-box{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0;}
+  .plain-box h4{color:var(--navy);font-size:15px;margin-bottom:8px;}
+
+  /* オファー */
+  .offer-head{
+    text-align:center;background:linear-gradient(135deg,#1b2a45,var(--navy));border:2px solid var(--gold);
+    border-radius:16px;padding:26px 18px;margin-bottom:26px;color:#fff;
+  }
+  .offer-head .oh-cap{font-size:13px;color:var(--gold2);letter-spacing:.15em;margin-bottom:10px;font-weight:700;}
+  .offer-head .oh-title{font-size:20px;font-weight:900;line-height:1.6;}
+  .price-box{text-align:center;margin:26px 0 8px;}
+  .price-old{font-size:18px;color:#cfc8b4;text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2.5px;}
+  .price-now{font-size:34px;font-weight:900;color:#fff;line-height:1.3;}
+  .price-now .free{color:var(--gold2);font-size:40px;}
+  .price-cond{font-size:13.5px;color:#e8e3d5;margin-top:6px;}
+  .countdown{
+    text-align:center;background:rgba(192,57,43,.14);border:1px solid rgba(192,57,43,.55);
+    border-radius:12px;padding:14px;margin:18px 0;color:#fff;
+  }
+  .countdown .cd-label{font-size:13px;color:#f0b9b0;margin-bottom:2px;}
+  .countdown .cd-time{font-size:30px;font-weight:900;letter-spacing:.06em;font-variant-numeric:tabular-nums;}
+  .tokuten{counter-reset:tk;list-style:none;margin:16px 0;}
+  .tokuten li{
+    background:rgba(255,255,255,.05);border:1px solid rgba(201,164,76,.35);border-radius:10px;
+    padding:11px 14px 11px 44px;margin-bottom:9px;font-size:13.5px;line-height:1.7;color:#f2efe6;position:relative;
+  }
+  .tokuten li:before{
+    counter-increment:tk;content:counter(tk);
+    position:absolute;left:12px;top:50%;transform:translateY(-50%);
+    width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--navy);
+    font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;
+  }
+  .timeline{margin:16px 0;}
+  .tl-item{border-left:2px solid var(--gold);padding:0 0 22px 18px;position:relative;}
+  .tl-item:last-child{padding-bottom:4px;}
+  .tl-item:before{content:"";position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--gold);}
+  .tl-item h4{font-size:15.5px;font-weight:800;margin-bottom:6px;color:#fff;}
+  .tl-item p{font-size:14px;color:#e8e3d5;line-height:1.9;}
+  .steps{margin:16px 0;}
+  .step{background:var(--white);border-radius:14px;padding:18px;margin-bottom:12px;border:1px solid var(--line);}
+  .step .st-n{display:inline-block;background:var(--navy);color:var(--gold2);font-weight:800;font-size:13px;padding:2px 12px;border-radius:99px;margin-bottom:8px;}
+  .step p{font-size:14.5px;line-height:1.85;}
+
+  /* 追従フッターCTA */
+  #footer-cta{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    background:rgba(13,21,38,.97);border-top:1px solid rgba(201,164,76,.5);
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    transform:translateY(110%);transition:transform .35s ease;
+  }
+  #footer-cta.show{transform:translateY(0);}
+  #footer-cta .f-in{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;}
+  #footer-cta .f-time{color:#fff;font-size:12px;line-height:1.4;min-width:86px;text-align:center;}
+  #footer-cta .f-time b{display:block;font-size:16px;color:var(--gold2);font-variant-numeric:tabular-nums;}
+  #footer-cta a{
+    flex:1;text-align:center;text-decoration:none;background:linear-gradient(135deg,var(--gold),var(--gold2));
+    color:var(--navy);font-weight:800;font-size:13px;padding:13px 4px;border-radius:10px;line-height:1.4;
+    white-space:nowrap;
+  }
+  .ps-box{background:var(--cream);border-radius:14px;padding:22px 18px;border:1px solid var(--line);}
+  .prof-photo{
+    width:150px;height:150px;border-radius:50%;overflow:hidden;
+    border:3px solid var(--gold);margin:0 auto 18px;
+    box-shadow:0 6px 18px rgba(13,21,38,.18);
+  }
+  .prof-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+</style>
+</head>
+<body>
+
+<!-- ==================== 設定（★差し替えポイント） ==================== -->
+<script>
+  const LINE_URL = "https://lin.ee/Zf3tZa8";   /* 公式LINE友だち追加リンク */
+  const OFFER_HOURS = 24;                       /* 無料オファーの有効時間 */
+  const GA_ID = "G-GK6G7SWMKY";                 /* GA4測定ID（診断サイト） */
+
+  /* ==================== 計測（GA4） ==================== */
+  if (GA_ID !== "G-XXXXXXXXXX" && /^G-[A-Z0-9]{6,}$/.test(GA_ID)) {
+    const s = document.createElement('script');
+    s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+  }
+  function track(name, params){ if (window.gtag) gtag('event', name, params || {}); }
+</script>
+
+<!-- ==================== 画面1：FV（入口） ==================== -->
+<div id="screen-start">
+  <div class="sec on-cream wrap">
+    <div style="height:14px"></div>
+    <div class="voice serif">「なんで、うちの子は、こんなに頑張っているのに——ずっと試合に出られないんだろう…」</div>
+    <div class="voice serif">「何をしても変わらなくて、どうしたらいいのか、全く分からない…」</div>
+
+    <p class="fv-lead">伸びる子と、伸び悩む子。<br>違いは——</p>
+    <div class="kwbox">"<span class="r">その子に合った</span>関わり方"</div>
+    <p class="fv-lead" style="margin:2px 0 28px;font-size:18px;">ができているか、どうかです。</p>
+
+    <p class="fv-title">— 無料タイプ診断 —</p>
+    <h1 class="fv-h1">お子さまの<br>伸ばし方タイプ診断</h1>
+    <p class="fv-q">あなたのお子さまは、どんなサポートで伸びるタイプ？</p>
+
+    <div class="chars">
+      <div class="char-c"><img src="images/lion.png" alt="ライオンタイプ"></div>
+      <div class="char-c"><img src="images/fox.png" alt="キツネタイプ"></div>
+      <div class="char-c"><img src="images/dolphin.png" alt="イルカタイプ"></div>
+      <div class="char-c"><img src="images/koala.png" alt="コアラタイプ"></div>
+    </div>
+    <p class="chars-cap">うちの子は、どれだろう？</p>
+
+    <div class="fv-benefit">
+      たった10問・1分で、お子さまが<span class="big">"自分から伸びていく"関わり方</span>が分かります。<br>
+      その関わり方が変わると——
+      <div class="beforeafter">ずっとBチーム<span class="arrow">→</span><span class="after">Aチーム</span></div>
+      <div class="beforeafter">ずっとベンチ<span class="arrow">→</span><span class="after">スタメン</span></div>
+      <div class="bignum"><span class="t">実際に、受講生の</span><span class="n">99</span><span class="u">%</span><span class="t">が、カテゴリーアップを実現しています。</span></div>
+    </div>
+
+    <div class="tap-guide">＼ 下のボタンをタップ ／<span class="tap-arrow">▼</span></div>
+    <button class="cta-btn" onclick="startQuiz()">▶ うちの子のタイプを診断する<br><span style="font-size:13.5px;">（無料・1分）</span></button>
+    <div style="height:30px"></div>
+  </div>
+</div>
+
+<!-- ==================== 画面2：質問 ==================== -->
+<div id="screen-quiz" class="hidden">
+  <div class="wrap">
+    <div class="q-progress-wrap">
+      <p class="q-count" id="q-count">Q1 / 10</p>
+      <div class="q-bar"><div class="q-bar-fill" id="q-bar-fill"></div></div>
+    </div>
+    <p class="q-text" id="q-text"></p>
+    <div class="q-opts" id="q-opts"></div>
+    <button class="q-back" id="q-back" onclick="prevQ()">← ひとつ前に戻る</button>
+    <div style="height:30px"></div>
+  </div>
+</div>
+
+<!-- ==================== 画面3：結果 ==================== -->
+<div id="screen-result" class="hidden">
+  <div class="wrap" id="result-root"><!-- JSで生成 --></div>
+</div>
+
+<!-- 追従フッターCTA -->
+<div id="footer-cta">
+  <div class="f-in">
+    <div class="f-time offer-free"><span>無料 残り</span><b id="f-cd">--:--:--</b></div>
+    <a href="#" id="f-btn" onclick="goLine(event,'footer')">今すぐ、無料相談の予約を確保する</a>
+  </div>
+</div>
+
+<script>
+/* ==================== 質問データ（全確定版） ==================== */
+const QUESTIONS = [
+ {q:"試合のあと、お子さまが一番うれしそうなのは、どんなときですか？",
+  a:"目標にしていたことができたときや、活躍を褒められたとき",
+  b:"自分で考えたプレーや、新しい技を試せたとき",
+  c:"チームで勝てたときや、仲間を助けられたとき",
+  d:"プレッシャーなく、のびのび楽しくプレーできたとき"},
+ {q:"サッカーから帰ってきたあと、家でよく見る姿はどれですか？",
+  a:"「今日、〇〇できた！」と、できたことを報告してくる",
+  b:"覚えた新しい技を見せてきたり、自分なりに何か試したりしている",
+  c:"チームメイトの話や、仲間の様子を、うれしそうに話す",
+  d:"「楽しかった〜」と言いながら、のんびりくつろいでいる"},
+ {q:"試合中のお子さまに、よく見かける姿はどれですか？",
+  a:"負けそうになると、ムキになって闘志が出る",
+  b:"ときどき、変わったプレーや覚えたての技を試している",
+  c:"仲間に声をかけたり、励ましたりしている",
+  d:"のびのびやれている日と、固くなっている日の差が大きい"},
+ {q:"公園や庭でボールを触っているときの様子に、一番近いのはどれですか？",
+  a:"「〇〇ができるようになりたい」と、目的を持って練習している",
+  b:"誰に言われるでもなく、自分の好きなタイミングで勝手にやっている",
+  c:"弟・妹や友達に教えてあげながら、一緒にやるのが好き",
+  d:"気が向いたときに、遊びの延長で楽しそうにやっている"},
+ {q:"新しいこと（新しい練習・ポジション・チームなど）が始まるときの反応は、どれに近いですか？",
+  a:"「活躍のチャンス」と捉えて、張り切る",
+  b:"面白がって、まずやってみる",
+  c:"「誰と一緒か」「知ってる子はいるか」を気にする",
+  d:"楽しそうかどうかで、乗り気になるかが決まる"},
+ {q:"試合前のお子さまの様子に、一番近いのはどれですか？",
+  a:"「今日は絶対〇〇する」と、気合いが入っている",
+  b:"音楽を聴いたり、自分のペースで静かに過ごしたがる",
+  c:"仲間と合流すると、一気にテンションが上がる",
+  d:"そわそわ緊張しやすい（気楽にやれた日ほど、いいプレーをする）"},
+ {q:"コーチや監督に注意されたり、怒られたりしたときの様子は、どれに近いですか？",
+  a:"悔しさをバネに、「見返してやる」と燃える",
+  b:"自分なりの考えがあるときは、納得いかない顔をする",
+  c:"自分のことより、仲間が怒られているときのほうが心配そう",
+  d:"しゅんと落ち込んで、しばらく引きずる"},
+ {q:"遊びやゲームで負けたときの、お子さまの反応に近いのはどれですか？",
+  a:"悔しがって、「もう1回！」と勝つまでやりたがる",
+  b:"やり方やルールを変えて、違う方法を試し出す",
+  c:"勝ち負けより、みんなで楽しくできたかを気にする",
+  d:"あまり気にせず、次の遊びにさらっと移る"},
+ {q:"家のお手伝いや頼まれごとでの様子は、どれに近いですか？",
+  a:"頼まれたことを、最後までやりきろうとする",
+  b:"頼んだやり方と違う、自分のやり方でやりたがる",
+  c:"「助かるよ」と言われると、進んでやってくれる",
+  d:"楽しそうなこと・好きなことなら、喜んでやる"},
+ {q:"お子さまがサッカーを続けている一番の理由は、何だと感じますか？",
+  a:"上手くなりたい・活躍したい気持ちが強いから",
+  b:"自分で考えたり、新しいことができるようになるのが面白いから",
+  c:"仲間と一緒にいられて、チームの役に立てるから",
+  d:"楽しくて、のびのびできるから"}
+];
+
+/* ==================== タイプ別データ（soccer-049〜052 確定版） ==================== */
+const TYPES = {
+ A:{key:"lion", emoji:"🦁", name:"ライオンタイプ", nobi:95,
+   desc:"目標に向かって挑戦し、その挑戦や成長を認めてもらうことで、さらに力を発揮していく——そんな<strong>“目標達成型”</strong>のタイプです。",
+   feat_intro:"ライオンタイプは、<strong>“目指すもの”と“認めてもらえること”</strong>が、行動のエンジンになっている傾向があります。たとえば、こんな一面に、心当たりはありませんか。",
+   feat:["目標や勝ち負けが絡むと、急にスイッチが入りやすい","目的のはっきりしない反復練習では、集中が切れやすい","結果そのものより、挑戦や成長を評価された方が、やる気につながりやすい","目指すものが曖昧なままだと、なんとなくやる気が出ない日が続きやすい"],
+   feat_outro:"これは、気まぐれでも、飽きっぽさでもありません。ライオンタイプらしい、自然な特徴です。",
+   grow:`<p class="body" style="text-align:center;font-weight:800;margin-bottom:4px;">ライオンタイプを伸ばす鍵は——</p><div class="kwbox">「<span class="r">目標</span>」×「<span class="r">評価</span>」</div>
+<p class="body">このタイプは、目指すものがあるほど力が出て、その頑張りを正しく評価されるほど、次の目標へ進んでいくからです。目標が“向かう先”、評価が“進み続ける燃料”。どちらが欠けても、力があっても前に進みきれません。</p>
+<p class="body">たとえば、「練習は誰よりしているのに、なぜか伸び悩む」——そんな子の多くは、目指すものが曖昧なままだったり、結果だけで評価されて途中の頑張りが見えていなかったりします。力がないのではなく、この2つが噛み合っていないだけです。</p>
+<p class="body">だから、ライオンタイプのお子さまには、<strong>“目指したい目標”を一緒に見つけ、その頑張りを結果とは別に、しっかり評価してあげてください。</strong></p>`,
+   act_intro:"やることは、「目標」と「評価」を、日々の関わりに落とすだけです。おすすめは、この2つを軸にすることです。",
+   act:[["〈目標〉",["今週の目標を、親が決めず、お子さま自身の口から言ってもらう（「次の試合で、何を達成したい？」）","大きすぎたら、「今日できる小さな一歩は？」と一緒にサイズを下げる"]],
+        ["〈評価〉",["練習や試合のあと、結果を聞く前に「今日、挑戦してみたことは？」と聞く","点が取れた・取れなかったで終わらせず、“挑戦したこと”を一つ、具体的に言葉にして伝える"]]],
+   act_outro:"全部やろうとしなくて大丈夫です。まずはどれか一つから。今日の帰り道の一言が、変わるはずです。",
+   ng:[["〈目標〉のNG",["目標が曖昧なまま、なんとなく取り組ませてしまう（向かう先がぼやけて、力が出しきれません）","親が、勝手に目標を決めて渡してしまう（本人の「目指したい」ではなくなり、“やらされ”に変わります）"]],
+       ["〈評価〉のNG",["結果だけを見て、関わってしまう（サッカーの結果は、そう簡単には出ません。結果しか見ないと、挑戦した過程が評価されず、頑張る意味を見失います）","つい、他の子と比べてしまう（「あの子の方ができている」と比較されると、自分が評価されていないと感じ、やる気を失います）"]]],
+   future:`<p class="body">想像してみてください。ライオンタイプのお子さまに合った関わり方を、続けていった先の景色を。</p>
+<p class="body">日曜日の朝。あなたが声をかけるより先に、玄関で靴を履いているお子さまがいます。<br>「今日の試合、この前できなかったところ、試してくる」。<br>——“やらせる”のではなく、自分の目標に、自分から向かっていく後ろ姿。</p>
+<p class="body">そして、ずっと見守るだけだった、あの週末が変わります。<br><strong>ベンチではなく、ピッチに立つお子さま。</strong>Bチームで伸び悩んでいた子が、少しずつ出場時間を増やし、やがてチームの中心で活躍していく。スタンドで、あなたは、こみ上げるものをこらえながら、その姿を見つめている。</p>
+<p class="body">試合が終わって、車に乗り込む帰り道。以前は、何を話せばいいか分からず、気まずい沈黙が流れていたあの時間に、後部座席から、お子さまの方から声がします。<br>「今日はここが良くなった。次はこうしたい」。<br>——どう声をかければいいか分からず、迷っていた日々は、もう終わっています。</p>
+<p class="body">そして、この変化は、サッカーだけでは終わりません。自分で目標を決め、そこへ向かって工夫し、できるまで努力する。その力は、勉強へ、受験へ、そしていつか社会に出たときへと、<span class="em">一生ものの武器</span>になっていきます。</p>
+<p class="body">これは、特別な才能を持った子の話ではありません。<strong>お子さまのタイプを正しく理解し、その子に合った関わり方をしてあげる。</strong>たったそれだけで、こんな未来が、あなたとお子さまを、待っています。</p>`,
+   jiko_rei:"同じ「目標を決めよう」という一言でも、伝えるタイミング、そのときのお子さまの状態、言い方ひとつで、「自分で決めた」と感じるか、「親に決められた」と感じるかが変わります。",
+   tsumori:["目標を一緒に決めているつもりが、いつのまにか親の理想へ誘導してしまっている","挑戦を評価しているつもりが、結果が出たときだけの評価に戻ってしまっている","成長を確認しているつもりが、毎回の確認が、本人にはプレッシャーになっている"]},
+ B:{key:"fox", emoji:"🦊", name:"キツネタイプ", nobi:96,
+   desc:"自分で決めたことに力を発揮し、新しいことへの挑戦や発見から、どんどん伸びていく——そんな<strong>“探究型”</strong>のタイプです。",
+   feat_intro:"キツネタイプは、<strong>“自分で決めること”と“新しい発見”</strong>が、行動のエンジンになっている傾向があります。たとえば、こんな一面に、心当たりはありませんか。",
+   feat:["自分で決めたことには、驚くほど熱中しやすい","細かく指示されると、とたんにやる気が下がりやすい","同じ練習の繰り返しには、飽きが早い","新しい技や、初めてのことには、目を輝かせやすい","自分なりのやり方やアイデアを、試したがる"],
+   feat_outro:"これは、わがままでも、飽き性でもありません。キツネタイプらしい、自然な特徴です。",
+   grow:`<p class="body" style="text-align:center;font-weight:800;margin-bottom:4px;">キツネタイプを伸ばす鍵は——</p><div class="kwbox">「<span class="r">選択</span>」×「<span class="r">発見</span>」</div>
+<p class="body">このタイプは、自分で選んだことほど本気になり、新しい発見があるほど夢中になっていくからです。選択が“やる気のスイッチ”、発見が“続ける燃料”。どちらが欠けても、力があっても続きません。</p>
+<p class="body">たとえば、「言われたことはやるけれど、それ以上は伸びない」——そんな子の多くは、やることを全部決められていて、自分で選ぶ余地がなかったり、毎回同じ内容の繰り返しで、新しい発見がなかったりします。力がないのではなく、この2つが足りていないだけです。</p>
+<p class="body">だから、キツネタイプのお子さまには、<strong>“自分で選ばせる余地”を残し、“新しい発見”に出会える機会をつくってあげてください。</strong></p>`,
+   act_intro:"やることは、「選択」と「発見」を、日々の関わりに落とすだけです。おすすめは、この2つを軸にすることです。",
+   act:[["〈選択〉",["やり方を指示せず、選択肢を出して選んでもらう（「AとB、どっちからやってみる？」）","お子さまが「こうしたい」と言ったら、まずは一度やらせてみる"]],
+        ["〈発見〉",["「今日、何か新しく気づいたことある？」と聞いてみる","同じ練習が続いていたら、新しい課題やテーマを一緒に探してみる"]]],
+   act_outro:"全部やろうとしなくて大丈夫です。まずはどれか一つから。今日の帰り道の一言が、変わるはずです。",
+   ng:[["〈選択〉のNG",["やることも、やり方も、全部決めて渡してしまう（“自分で決めた”感覚がなくなり、一気にやる気を失います）","お子さまのアイデアを、試す前に否定してしまう（「どうせ言っても無駄だ」と、考えること自体をやめてしまいます）"]],
+       ["〈発見〉のNG",["同じ練習・同じ声かけだけを、ずっと続けてしまう（新しさがなくなると、このタイプは急速に飽きてしまいます）","「言われた通りにやりなさい」と、工夫の余地をなくしてしまう（キツネタイプの一番の強みを、自分で消してしまうことになります）"]]],
+   future:`<p class="body">想像してみてください。キツネタイプのお子さまに合った関わり方を、続けていった先の景色を。</p>
+<p class="body">日曜日の朝。あなたが声をかけるより先に、お子さまが自分でボールを持って、玄関を出ていきます。<br>「今日は、この前思いついたやり方を試してみる」。<br>——“やらされる”のではなく、自分で決めたことに、自分から向かっていく後ろ姿。</p>
+<p class="body">そして、ずっと見守るだけだった、あの週末が変わります。<br><strong>ベンチではなく、ピッチに立つお子さま。</strong>Bチームで伸び悩んでいた子が、自分で工夫を重ねながら、少しずつ出場時間を増やし、やがてチームの中心で活躍していく。スタンドで、あなたは、こみ上げるものをこらえながら、その姿を見つめている。</p>
+<p class="body">試合が終わって、車に乗り込む帰り道。以前は、気まずい沈黙が流れていたあの時間に、後部座席から、お子さまの方から声がします。<br>「今日、こうやったらうまくいった。次はこれを試してみる」。<br>——どう声をかければいいか分からず、迷っていた日々は、もう終わっています。</p>
+<p class="body">そして、この変化は、サッカーだけでは終わりません。自分で考え、自分なりのやり方を見つけ、新しいことに挑戦していく。その力は、勉強へ、受験へ、そしていつか社会に出たときへと、<span class="em">一生ものの武器</span>になっていきます。</p>
+<p class="body">これは、特別な才能を持った子の話ではありません。<strong>お子さまのタイプを正しく理解し、その子に合った関わり方をしてあげる。</strong>たったそれだけで、こんな未来が、あなたとお子さまを、待っています。</p>`,
+   jiko_rei:"同じ「自分で選んでいいよ」という一言でも、渡し方や、そのときのお子さまの状態によって、「任せてもらえた」と感じるか、「丸投げされた」と感じるかが変わります。",
+   tsumori:["自由にやらせているつもりが、必要なサポートまで手放して、放任になっている","アイデアを尊重しているつもりが、遠回りをただ見ているだけになっている","新しいことを与えているつもりが、次々と課題が変わって、何ひとつ身についていない"]},
+ C:{key:"dolphin", emoji:"🐬", name:"イルカタイプ", nobi:94,
+   desc:"仲間とのつながりや、誰かの役に立てることから力を発揮していく——そんな<strong>“チームプレー型”</strong>のタイプです。",
+   feat_intro:"イルカタイプは、<strong>“人とのつながり”と“誰かの役に立てること”</strong>が、行動のエンジンになっている傾向があります。たとえば、こんな一面に、心当たりはありませんか。",
+   feat:["仲間と一緒だと、いつも以上に頑張れる","一人での練習は、続きにくい","チームの雰囲気に、気分が左右されやすい","応援されると、力が湧きやすい","「誰かのため」だと、普段以上の力を出しやすい"],
+   feat_outro:"これは、甘えでも、自分がないわけでもありません。イルカタイプらしい、自然な特徴です。",
+   grow:`<p class="body" style="text-align:center;font-weight:800;margin-bottom:4px;">イルカタイプを伸ばす鍵は——</p><div class="kwbox">「<span class="r">つながり</span>」×「<span class="r">貢献</span>」</div>
+<p class="body">このタイプは、誰かと一緒だから頑張れて、誰かの役に立てるから続いていくからです。つながりが“やる気の土台”、貢献が“力の源”。どちらが欠けても、力があっても出しきれません。</p>
+<p class="body">たとえば、「一人だと10分で飽きるのに、友達とだと何時間でもボールを蹴っている」——そんな姿を見たことはないでしょうか。さぼっているのでも、集中力がないのでもありません。このタイプは、“誰かと”や“誰かのため”が揃ったときに、本来の力が出るのです。</p>
+<p class="body">だから、イルカタイプのお子さまには、<strong>“一緒に頑張れる関係”と、“チームの中で役に立てている実感”をつくってあげてください。</strong></p>`,
+   act_intro:"やることは、「つながり」と「貢献」を、日々の関わりに落とすだけです。おすすめは、この2つを軸にすることです。",
+   act:[["〈つながり〉",["練習に、少しでいいので付き合ってあげる（「一緒にやろう」の一言で、続き方が変わります）","応援している気持ちを、言葉にして伝える"]],
+        ["〈貢献〉",["仲間を助けたプレーを見つけて、言葉にする（「あのカバーで、チームが助かったね」）","チームの中での役割や、持ち味を、一緒に見つけてみる"]]],
+   act_outro:"全部やろうとしなくて大丈夫です。まずはどれか一つから。今日の帰り道の一言が、変わるはずです。",
+   ng:[["〈つながり〉のNG",["「一人でやりなさい」と、突き放してしまう（自立を促すつもりでも、このタイプにはやる気の土台を失うことになります）","「あの子には負けないで」と、仲間をライバル扱いさせてしまう（大切なつながりが競争に変わり、サッカー自体が苦しくなります）"]],
+       ["〈貢献〉のNG",["得点や個人の結果だけで、評価してしまう（このタイプの一番の頑張り——仲間を助けるプレーやチームへの貢献が、見えないままになります）"]]],
+   future:`<p class="body">想像してみてください。イルカタイプのお子さまに合った関わり方を、続けていった先の景色を。</p>
+<p class="body">日曜日の朝。「今日、あいつと約束してるから」と、お子さまが自分からボールを持って、玄関を出ていきます。<br>——“やらされる”のではなく、仲間との時間を楽しみに、自分から向かっていく後ろ姿。</p>
+<p class="body">そして、ずっと見守るだけだった、あの週末が変わります。<br><strong>ベンチではなく、ピッチに立つお子さま。</strong>仲間と声を掛け合い、味方を助けるプレーで信頼を集めながら、少しずつ出場時間を増やし、やがてチームに欠かせない存在になっていく。スタンドで、あなたは、こみ上げるものをこらえながら、その姿を見つめている。</p>
+<p class="body">試合が終わって、車に乗り込む帰り道。以前は、気まずい沈黙が流れていたあの時間に、後部座席から、お子さまの方から声がします。<br>「今日、あそこでパスを出せたのが良かった。あいつが決めてくれて、うれしかった」。<br>——どう声をかければいいか分からず、迷っていた日々は、もう終わっています。</p>
+<p class="body">そして、この変化は、サッカーだけでは終わりません。仲間と力を合わせ、誰かのために動き、周りから信頼される。その力は、勉強へ、進路へ、そしていつか社会に出たときへと、<span class="em">一生ものの武器</span>になっていきます。</p>
+<p class="body">これは、特別な才能を持った子の話ではありません。<strong>お子さまのタイプを正しく理解し、その子に合った関わり方をしてあげる。</strong>たったそれだけで、こんな未来が、あなたとお子さまを、待っています。</p>`,
+   jiko_rei:"同じ「応援してるよ」という一言でも、伝えるタイミングや、そのときのお子さまの状態によって、“支え”と感じるか、“期待の重さ”と感じるかが変わります。",
+   tsumori:["応援しているつもりが、期待の言葉が、本人にはプレッシャーになっている","やる気を引き出すつもりが、「あの子には負けないで」と、つながりを競争に変えてしまっている","チームの大切さを教えているつもりが、自分の希望を言えない子にしてしまっている"]},
+ D:{key:"koala", emoji:"🐨", name:"コアラタイプ", nobi:97,
+   desc:"楽しさと安心のある環境で、本来の力をどんどん発揮していく——そんな<strong>“のびのび型”</strong>のタイプです。",
+   feat_intro:"コアラタイプは、<strong>“楽しいと感じること”と“安心できる環境”</strong>が、行動のエンジンになっている傾向があります。たとえば、こんな一面に、心当たりはありませんか。",
+   feat:["楽しいと感じたときの集中力は、目を見張るものがある","気楽に始められることなら、すんなり動きやすい","怒られたり、緊張する場面では、本来の力が出にくい","慣れた場所や、いつもの仲間とだと、いいプレーが出やすい","急かされると、かえって動けなくなりやすい"],
+   feat_outro:"これは、やる気がないのでも、気が弱いのでもありません。コアラタイプらしい、自然な特徴です。",
+   grow:`<p class="body" style="text-align:center;font-weight:800;margin-bottom:4px;">コアラタイプを伸ばす鍵は——</p><div class="kwbox">「<span class="r">楽しさ</span>」×「<span class="r">安心</span>」</div>
+<p class="body">このタイプは、楽しいと感じるから動き出せて、安心できるから挑戦できるからです。楽しさが“行動の入口”、安心が“力を出す土台”。どちらが欠けても、持っている力を出しきれません。</p>
+<p class="body">たとえば、「練習では上手なのに、試合になると力が出ない」——そんな姿を見たことはないでしょうか。実力がないのではありません。プレッシャーや緊張が、本来の力に、ふたをしてしまっているだけなのです。</p>
+<p class="body">だから、コアラタイプのお子さまには、<strong>“楽しく始められる入口”と、“失敗しても大丈夫という安心”をつくってあげてください。</strong></p>`,
+   act_intro:"やることは、「楽しさ」と「安心」を、日々の関わりに落とすだけです。おすすめは、この2つを軸にすることです。",
+   act:[["〈楽しさ〉",["送り出すときは、「頑張って」より「楽しんでおいで」","練習に、ゲームの要素や遊び心を、少しだけ混ぜてみる"]],
+        ["〈安心〉",["失敗した日こそ、責めずに「挑戦できたこと」に目を向ける","急かさずに、お子さまのペースで取り組める時間を守ってあげる"]]],
+   act_outro:"全部やろうとしなくて大丈夫です。まずはどれか一つから。今日の帰り道の一言が、変わるはずです。",
+   ng:[["〈楽しさ〉のNG",["厳しさで追い込んで、伸ばそうとしてしまう（このタイプは、追い込まれるほど、力を出せなくなります）","楽しそうにしているのを、「ふざけてる」と注意してしまう（このタイプにとって楽しさは“入口”です。そこを塞ぐと、行動そのものが止まります）"]],
+       ["〈安心〉のNG",["失敗を、その場で責めてしまう（「失敗したら怒られる」と感じた瞬間、挑戦できなくなります）","「早くしなさい」と急かしてしまう（急かされるほど固まって、かえって動けなくなります）"]]],
+   future:`<p class="body">想像してみてください。コアラタイプのお子さまに合った関わり方を、続けていった先の景色を。</p>
+<p class="body">日曜日の朝。「今日の練習、楽しみ」と言いながら、お子さまが自分からボールを持って、玄関を出ていきます。<br>——“やらされる”のではなく、サッカーそのものを楽しみに、自分から向かっていく後ろ姿。</p>
+<p class="body">そして、ずっと見守るだけだった、あの週末が変わります。<br><strong>ベンチではなく、ピッチに立つお子さま。</strong>緊張で固まっていた子が、のびのびとプレーしながら、練習で見せていた“本来の力”を試合でも出せるようになり、少しずつ出場時間を増やし、やがてチームの中で存在感を放っていく。スタンドで、あなたは、こみ上げるものをこらえながら、その姿を見つめている。</p>
+<p class="body">試合が終わって、車に乗り込む帰り道。以前は、気まずい沈黙が流れていたあの時間に、後部座席から、お子さまの方から声がします。<br>「今日、めっちゃ楽しかった。あのプレー、できたんだよ」。<br>——どう声をかければいいか分からず、迷っていた日々は、もう終わっています。</p>
+<p class="body">そして、この変化は、サッカーだけでは終わりません。安心できる土台の上で、楽しみながら、自分から挑戦していく。その力は、勉強へ、進路へ、そしていつか社会に出たときへと、<span class="em">一生ものの武器</span>になっていきます。</p>
+<p class="body">これは、特別な才能を持った子の話ではありません。<strong>お子さまのタイプを正しく理解し、その子に合った関わり方をしてあげる。</strong>たったそれだけで、こんな未来が、あなたとお子さまを、待っています。</p>`,
+   jiko_rei:"同じ「楽しんでおいで」という一言でも、伝え方や、そのときのお子さまの状態によって、“安心”につながるか、“期待していないんだ”と受け取られるかが変わります。",
+   tsumori:["楽しませているつもりが、いつ頑張るのかのメリハリがなくなり、現状維持のままになっている","安心させているつもりが、挑戦のきっかけまでなくして、ぬるま湯になっている","見守っているつもりが、表情や態度で、結果への期待が伝わってしまっている"]}
+};
+
+/* ==================== 診断ロジック ==================== */
+let cur=0; const answers=[];
+function startQuiz(){
+  track('quiz_start');
+  document.getElementById('screen-start').classList.add('hidden');
+  document.getElementById('screen-quiz').classList.remove('hidden');
+  window.scrollTo(0,0); renderQ();
+}
+function renderQ(){
+  const q=QUESTIONS[cur];
+  document.getElementById('q-count').textContent=`Q${cur+1} / ${QUESTIONS.length}`;
+  document.getElementById('q-bar-fill').style.width=`${(cur)/QUESTIONS.length*100}%`;
+  document.getElementById('q-text').textContent=q.q;
+  const opts=document.getElementById('q-opts'); opts.innerHTML="";
+  [["A","a"],["B","b"],["C","c"],["D","d"]].forEach(([K,k])=>{
+    const b=document.createElement('button'); b.className='q-opt';
+    b.innerHTML=`<strong style="color:var(--gold);margin-right:6px;">${K}.</strong>${q[k]}`;
+    b.onclick=()=>{answers[cur]=K; next();};
+    opts.appendChild(b);
+  });
+  document.getElementById('q-back').style.visibility = cur===0?'hidden':'visible';
+}
+function next(){ if(cur<QUESTIONS.length-1){cur++;renderQ();window.scrollTo(0,0);} else finish(); }
+function prevQ(){ if(cur>0){cur--;renderQ();} }
+function finish(){
+  const s={A:0,B:0,C:0,D:0}; answers.forEach(x=>s[x]++);
+  const win=["A","B","C","D"].reduce((w,k)=> s[k]>s[w]?k:w ,"A"); /* 同点はA>B>C>D（先勝ち） */
+  try{
+    if(!localStorage.getItem('shindan_done_at')) localStorage.setItem('shindan_done_at', String(Date.now()));
+    localStorage.setItem('shindan_type', win);
+  }catch(e){}
+  track('quiz_complete', {result_type: win});
+  showResult(win);
+}
+function goLine(e, place){ if(e)e.preventDefault(); track('cta_tap', {place: place||'unknown'}); window.open(LINE_URL,'_blank'); }
+
+/* ==================== 結果ページ生成 ==================== */
+function showResult(k){
+  const t=TYPES[k];
+  // 結果ページの大アイコンはFVの4体と同じ画像を使う（画像インライン化しても壊れないようDOMから取得）
+  const IMG_ORDER={lion:0,fox:1,dolphin:2,koala:3};
+  const charSrc=document.querySelectorAll('.chars .char-c img')[IMG_ORDER[t.key]].src;
+  document.getElementById('screen-start').classList.add('hidden');
+  document.getElementById('screen-quiz').classList.add('hidden');
+  document.getElementById('screen-result').classList.remove('hidden');
+  const ngHtml = t.ng.map(([h,items])=>`<div class="ng-box"><h4>${h}</h4><ul class="list">${items.map(i=>`<li>${i}</li>`).join("")}</ul></div>`).join("");
+  const actHtml = t.act.map(([h,items])=>`<div class="ok-box"><h4>${h}</h4><ul class="list">${items.map(i=>`<li>${i}</li>`).join("")}</ul></div>`).join("");
+  const root=document.getElementById('result-root');
+  root.innerHTML=`
+  <!-- ① 診断結果 -->
+  <div class="r-hero">
+    <p class="r-lead">— 診断結果 —</p>
+    <div class="r-char"><img src="${charSrc}" alt="${t.name}"></div>
+    <p class="r-typename serif">あなたのお子さまは<br><span class="tn">『${t.name}』</span>です</p>
+    <p class="r-desc">${t.desc}</p>
+    <div class="r-nobi">
+      <p class="nb-label">伸びしろレベル</p>
+      <p class="nb-val">${t.nobi}<small>%</small></p>
+      <p class="nb-note">正しい関わり方を続けることで、お子さまがぐんと伸びる可能性は非常に高いタイプです。</p>
+    </div>
+  </div>
+
+  <!-- ミニ目次 -->
+  <div class="toc">
+    <h3>この結果で分かること</h3>
+    <div class="toc-chips">
+      <div class="toc-chip"><span class="no">01</span>${t.name}の特徴</div>
+      <div class="toc-chip"><span class="no">02</span>${t.name}の伸ばし方</div>
+      <div class="toc-chip"><span class="no">03</span>今日からできる関わり方</div>
+      <div class="toc-chip"><span class="no">04</span>NGな関わり方</div>
+      <div class="toc-chip"><span class="no">05</span>正しく関われたら、待っている未来</div>
+    </div>
+  </div>
+
+  <!-- ② 特徴 -->
+  <div class="sec on-white">
+    <span class="sec-label">01</span>
+    <h2 class="sec-title">${t.name}の特徴</h2>
+    <div class="divider-gold"></div>
+    <p class="body">${t.feat_intro}</p>
+    <ul class="list card-list">${t.feat.map(f=>`<li>${f}</li>`).join("")}</ul>
+    <p class="body">${t.feat_outro}</p>
+  </div>
+
+  <!-- ③ 伸ばし方 -->
+  <div class="sec on-cream">
+    <span class="sec-label">02</span>
+    <h2 class="sec-title">${t.name}の伸ばし方</h2>
+    <div class="divider-gold"></div>
+    ${t.grow}
+  </div>
+
+  <!-- ④ 今日からできる関わり方 -->
+  <div class="sec on-white">
+    <span class="sec-label">03</span>
+    <h2 class="sec-title">今日からできる関わり方</h2>
+    <div class="divider-gold"></div>
+    <p class="body">${t.act_intro}</p>
+    ${actHtml}
+    <p class="body">${t.act_outro}</p>
+  </div>
+
+  <!-- ⑤ NG -->
+  <div class="sec on-cream">
+    <span class="sec-label">04</span>
+    <h2 class="sec-title">NGな関わり方</h2>
+    <div class="divider-gold"></div>
+    <p class="body">一方で、${t.name}には、逆効果になりやすい関わり方もあります。</p>
+    ${ngHtml}
+    <p class="body">どれも、良かれと思ってやりがちな、ごく自然な関わり方です。悪気なんて、ありません。ただ、このタイプにとっては、逆向きに働いてしまうことがあるだけです。<br><strong>知らなかっただけなので、上の関わり方に切り替えれば、それで十分です。</strong></p>
+  </div>
+
+  <!-- ⑥ 理想の未来 -->
+  <div class="sec on-white">
+    <span class="sec-label">05</span>
+    <h2 class="sec-title">正しく関われたら、<br>待っている未来</h2>
+    <div class="divider-gold"></div>
+    ${t.future}
+  </div>
+
+  <!-- ⑦ ただし（ここから追従CTA出現） -->
+  <div class="sec on-navy" id="sec-tadashi">
+    <h2 class="sec-title serif">ただし、この未来には<br><span class="gold">“条件”</span>があります</h2>
+    <div class="divider-gold"></div>
+    <p class="body">ただ——正直にお伝えしなければいけないことがあります。</p>
+    <p class="body">たとえ、タイプ通りの関わり方をしていても、<strong>あることをしてしまうと、この未来は実現しなくなってしまいます。</strong></p>
+    <p class="body">それは何か。</p>
+    <div class="key">診断結果を<span class="kx">自己流で解釈</span>して、<br>表面的なサポートだけを<br>続けてしまうことです。</div>
+  </div>
+
+  <!-- ⑧ なぜ自己流はダメか -->
+  <div class="sec on-cream">
+    <h2 class="sec-title">なぜ、自己流では<br>うまくいかないのか</h2>
+    <div class="divider-gold"></div>
+    <div class="reason-circle">理由は…</div>
+    <div class="kwbox">「知っている」<span class="r">≠</span>「できる」</div>
+    <p class="body" style="text-align:center;font-weight:800;">この2つが、まったくの別物だからです。</p>
+    <p class="body">なぜなら、お子さまへの関わり方には、<strong>“その場その場の正解”しかないから</strong>です。${t.jiko_rei}</p>
+    <p class="body">つまり、タイプが分かっても、<strong>“今、この子に、どう伝えるか”は、その都度、判断が必要</strong>なのです。そしてその判断が合っているかどうかは、自分ひとりでは、確かめようがありません。</p>
+    <div class="plain-box">
+      <h4>たとえば、車の運転を思い出してみてください。</h4>
+      <p style="font-size:14.5px;">アクセルとブレーキがどこにあるか。ハンドルをどう切れば曲がるのか。——その“知識”だけを持って、いきなり公道に出たとしたら、どうなるでしょうか。おそらく、事故を起こしてしまいます。<br><br>私たちが安全に運転できるようになったのは、教習所で、プロの指導員に横で見てもらいながら、「今のブレーキは遅い」「もっと手前で減速して」と、その場で修正してもらったからです。<br><br><strong>お子さまへの関わり方も、まったく同じです。</strong>知識を持っているだけでは、実際の場面で、正しく操作できるようにはなりません。</p>
+    </div>
+    <p class="body">そして厄介なことに、そのズレは、やっている本人からは、ほとんど見えません。</p>
+    <ul class="list">${t.tsumori.map(x=>`<li>${x}</li>`).join("")}</ul>
+    <p class="body">やっている側から見れば「タイプ通りに関わっている」つもりです。けれど、受け取る側では、逆に働いてしまっている。自己流が怖いのは、うまくいかないだけでなく、<strong>気づかないうちに逆効果になってしまう</strong>ところなのです。</p>
+  </div>
+
+  <!-- ⑨ そのままだと -->
+  <div class="sec on-navy">
+    <h2 class="sec-title serif">そのままになってしまうと</h2>
+    <div class="divider-gold"></div>
+    <p class="body">そして、このズレに気づかないまま関わり続けると——あの未来は、静かに遠ざかっていきます。</p>
+    <p class="body">日曜日の朝。「練習しないの？」という声に、お子さまはソファから動かず、「あとでやる」とだけ返す。結局その日、ボールには触らないまま。</p>
+    <p class="body">週末のグラウンドでは、あのときと変わらず、ベンチに座るお子さまを、スタンドから眺めている。帰りの車では、また気まずい沈黙。良かれと思って声をかけても、窓の外を見たまま、サッカーの話をしたがらなくなっていく。</p>
+    <p class="body">そして——ここで失われるのは、サッカーの結果だけではありません。「自分で考えて、進んでいく力」を手にしないまま、大人になっていくことになります。</p>
+    <div class="vs-wrap">
+      <div class="vs-card vs-bad"><h4>✕ 自己流のまま</h4><p>ベンチのまま、変わらない週末。帰りの車は気まずい沈黙。サッカーの話を、したがらなくなっていく。</p></div>
+      <div class="vs-card vs-good"><h4>◎ 正しく実践できたら</h4><p>ベンチからスタメンへ。帰りの車で、自分から今日の話をしてくれる。自分で考えて進む力が、一生ものになる。</p></div>
+    </div>
+    <p class="body"><strong>さきほど想像していただいた未来と、この未来。</strong></p>
+    <div class="key">分けるのは、才能ではありません。<br><span class="kx">“正しく実践できるかどうか”</span>だけです。</div>
+  </div>
+
+  <!-- ⑩ じゃあどうすれば -->
+  <div class="sec on-white">
+    <h2 class="sec-title">じゃあ、どうすればいいのか</h2>
+    <div class="divider-gold"></div>
+    <p class="body">答えは、シンプルです。車の運転と同じように——</p>
+    <div class="kwbox">お子さまに合った関わり方を、<br><span class="r">プロと一緒に設計</span>すればいい</div>
+    <p class="body">一人で悩みながら手探りで進むのではなく、その道を知っている人に横についてもらいながら、「うちの子の場合」を一緒に作っていく。それが、<strong>遠回りしない、最短の道</strong>です。</p>
+    <p class="body">とはいえ——<br>「一緒に作ってくれる人が、いない」。<br>「周りに、相談できる人も、信頼できる指導者もいない」。<br>そんな方が、ほとんどだと思います。</p>
+  </div>
+
+  <!-- 発信者紹介 -->
+  <div class="sec on-cream">
+    <div class="prof-photo"><img src="images/nabe.jpg" alt="ナベ"></div>
+    <h2 class="sec-title" style="text-align:center;">この診断を作った、ナベです</h2>
+    <div class="divider-gold" style="margin-left:auto;margin-right:auto;"></div>
+    <div class="stats">
+      <div class="stat"><span class="sn">6<small>年間</small></span><span class="sl">Jリーグの<br>下部組織に所属</span></div>
+      <div class="stat"><span class="sn">17<small>歳</small></span><span class="sl">プロの公式戦に出場<br>1ゴール1アシスト</span></div>
+      <div class="stat"><span class="sn">99<small>%</small></span><span class="sl">受講生が<br>カテゴリーアップ</span></div>
+    </div>
+    <p class="body">——と書くと、すごい選手だったように聞こえるかもしれません。<br>でも実際の僕は、チームで一番背が低くて、一番下手で、ずっとベンチの選手でした。</p>
+    <p class="body">そんな僕がプロの舞台に立てたのは、才能ではなく、<strong>親の関わり方</strong>のおかげです。だから今は、お子さまに直接教えるのではなく——<strong>“親御さんの関わり方”を通して、お子さまを伸ばすコーチング</strong>をしています。</p>
+    <p class="body">かつての僕のように伸び悩むお子さまと、悩む親御さんの力になりたくて、この診断を作りました。</p>
+  </div>
+
+  <!-- ⑪ ご招待（オファー） -->
+  <div class="sec on-navy" id="sec-offer">
+    <p class="body">そこで今回、この診断を受けてくださった方限定で——</p>
+    <div class="offer-head">
+      <p class="oh-cap">＼ 診断を受けた方限定・ご招待 ／</p>
+      <p class="oh-title serif">ベンチ・Bチームの伸び悩みを<br>最短で抜け出す——<br><span class="gold">“親の関わり方”の全てを<br>プロと設計する無料相談</span></p>
+    </div>
+
+    <h2 class="sec-title" style="font-size:18px;">〈内容〉</h2>
+    <p class="body" style="font-size:14.5px;">お子さまの今の状況（チーム・学年・普段の様子）を伺いながら、診断で分かったタイプをもとに、</p>
+    <ul class="list">
+      <li>今のお子さまに、どんな関わり方が必要なのか</li>
+      <li>今の関わり方で、変えた方がいいところはどこか</li>
+      <li>明日から、何と声をかければいいのか</li>
+    </ul>
+    <p class="body" style="font-size:14.5px;">を、プロコーチと一緒に、その場で設計していきます。<br>オンライン開催・サッカーの知識も、事前の準備も要りません。</p>
+
+    <h2 class="sec-title" style="font-size:18px;">〈この相談で得られるもの〉</h2>
+    <ul class="list">
+      <li>「うちの子の場合、何をすればいいか」の答え——もう、迷いません</li>
+      <li>明日からそのまま使える、お子さま専用の関わり方</li>
+      <li>ベンチ・Bチームから抜け出すために、親ができることの全体像</li>
+    </ul>
+
+    <div class="stamp"><span>参</span><span>加</span><span>特</span><span>典</span></div>
+    <div class="tk-banner"><span class="n">10</span>大プレゼント</div>
+    <ol class="tokuten">
+      <li>自主練ゼロだった子が、毎日自分から練習に行くようになった「親の関わり方10選」</li>
+      <li>半年でベンチからプロの公式戦に出場した僕が実践した、最短で活躍できるようになる「考え方の秘密」</li>
+      <li>ベンチだった子が2週間でスタメンに。監督が「使いたい」と思う選手を見抜く「分析術」</li>
+      <li>受講生の99%が3ヶ月でカテゴリーアップした、最短で目標を叶える「目標設定シート」</li>
+      <li>18歳でプロ公式戦3試合に出場した僕の、試合で緊張しなくなる「メンタルの整え方」</li>
+      <li>県トレの9割が高校でベンチになる。今、身につけないと終わる「思考力の秘密」</li>
+      <li>ベンチから1ヶ月でスタメンに昇格。子どもをどんどん伸ばす親がやっている「魔法の声かけ術」</li>
+      <li>毎試合得点を重ね続ける受講生を育てた、自分で成長していく「習慣の作り方」</li>
+      <li>小6でJ下部、高3で大学から特待スカウトを経験。スカウトされる選手になる「秘密のアピール術」</li>
+      <li>プロになる選手の親に共通する、「自走する選手に育てるサポート術」</li>
+    </ol>
+    <p class="body" style="font-size:14.5px;margin-bottom:.4em;">僕は、Jリーグの下部組織で6年間プロの世界を経験し、コーチング・育成の学びに、これまで——</p>
+    <div class="bignum"><span class="n">267</span><span class="u">万円以上</span><span class="t">を投資してきました。</span></div>
+    <p class="body" style="font-size:14.5px;">この10大特典は、その全てを詰め込んだものです。今回は、無料相談にご参加いただいた方全員に、<strong>すべて無料</strong>でお渡しします。</p>
+    <p class="body" style="font-size:14.5px;">さらに——<span class="em" style="color:#fff;">お子さまの試合映像の分析</span>も、無料で行います。プレーを実際に見た上で、「どこを変えれば評価につながるのか」までお伝えします。</p>
+
+    <!-- 価格（無料版／期限切れ版をJSで切替） -->
+    <div class="offer-free">
+      <div class="price-box">
+        <p class="price-old">通常 4,980円</p>
+        <p class="price-now">今だけ <span class="free">無料</span></p>
+        <p class="price-cond">診断結果を受け取ってから<strong>24時間以内</strong>のお申し込みに限ります</p>
+      </div>
+      <div class="countdown">
+        <p class="cd-label">⏳ 無料招待の期限まで、残り</p>
+        <p class="cd-time" id="cd-main">--:--:--</p>
+      </div>
+    </div>
+    <div class="offer-paid hidden">
+      <div class="price-box">
+        <p class="price-now" style="font-size:26px;">ご相談は 4,980円で<br>ご案内しています</p>
+        <p class="price-cond">※無料招待は、診断後24時間以内の方限定でした</p>
+      </div>
+    </div>
+
+    <div class="tap-guide">＼ 下のボタンをタップ ／<span class="tap-arrow">▼</span></div>
+    <button class="cta-btn" onclick="goLine(null,'offer')">今すぐ、無料相談の予約を確保する</button>
+    <p class="cta-sub">▶ 公式LINEからお申し込みいただけます</p>
+
+    <!-- ご参加後の流れ -->
+    <h2 class="sec-title" style="font-size:18px;margin-top:36px;">〈ご参加後の流れ〉</h2>
+    <div class="timeline">
+      <div class="tl-item"><h4>■ 相談当日</h4><p>伸び悩みの、“本当の原因”が分かります。なぜ、頑張っているのに試合に出られないのか。何から変えれば、ベンチから抜け出せるのか。——ずっと手探りだった状態が、この日で終わります。</p></div>
+      <div class="tl-item"><h4>■ 〜1週間</h4><p>関わり方を変えると、まず、お子さまの様子が変わり始めます。言われなくてもボールを触る時間が増えたり、サッカーの話を自分からするようになったり。実際に、<strong>1週間でスタメンをつかんだ受講生</strong>もいます。</p></div>
+      <div class="tl-item"><h4>■ 1〜3ヶ月</h4><p>自分で考えて動ける選手に変わっていき、監督からの評価が変わります。<strong>BチームからAチームへ。ベンチからスタメンへ。</strong>受講生の99%が、カテゴリーアップを実現しています。</p></div>
+    </div>
+    <p class="body" style="font-size:13px;color:#cfc8b4;">※変化のスピードは、お子さまによって違います。だからこそ、“うちの子専用”の設計から始めます。</p>
+  </div>
+
+  <!-- 申込み3ステップ -->
+  <div class="sec on-white">
+    <h2 class="sec-title">＼ かんたん3ステップ ／<br>お申し込みの流れ</h2>
+    <div class="divider-gold"></div>
+    <div class="steps">
+      <div class="step"><span class="st-n">STEP 1</span><p>下のボタンから、公式LINEを追加</p></div>
+      <div class="step"><span class="st-n">STEP 2</span><p>LINEで、ご希望の日時を選んで送信（1分で完了）</p></div>
+      <div class="step"><span class="st-n">STEP 3</span><p>当日、オンラインでお会いしましょう。サッカーの知識も、準備も要りません</p></div>
+    </div>
+    <div class="tap-guide">＼ 下のボタンをタップ ／<span class="tap-arrow">▼</span></div>
+    <button class="cta-btn" onclick="goLine(null,'steps')">今すぐ、無料相談の予約を確保する</button>
+  </div>
+
+  <!-- 追伸 -->
+  <div class="sec on-cream" id="sec-ps">
+    <h2 class="sec-title serif">追伸</h2>
+    <div class="divider-gold"></div>
+    <div class="ps-box">
+      <p class="body">最後まで読んでいただき、ありがとうございます。</p>
+      <p class="body">僕は、子どもの頃、チームで一番下手な選手でした。コーチに「お前ほど下手な選手は見たことがない」と言われたことも、あります。それでも、サッカーを嫌いにならずに、プロの公式戦まで辿り着けたのは——何があっても信じて、環境ときっかけを作り続けてくれた、親のおかげでした。</p>
+      <p class="body">サッカーを頑張るお子さまの、一番の味方は、監督でもコーチでもなく、親御さんです。そして親御さんの関わり方は、正しく知れば、必ず変えられます。</p>
+      <p class="body">お子さまの伸び悩みに、一人で悩み続けないでください。<span class="offer-free-inline">診断結果を受け取ってから<strong>24時間以内</strong>なら、無料でご相談いただけます。</span>お子さまと親御さんの力になれるのを、楽しみにしています。</p>
+    </div>
+    <div style="height:18px"></div>
+    <div class="tap-guide">＼ 下のボタンをタップ ／<span class="tap-arrow">▼</span></div>
+    <button class="cta-btn" onclick="goLine(null,'ps')">今すぐ、無料相談の予約を確保する</button>
+    <div style="height:70px"></div>
+  </div>`;
+  window.scrollTo(0,0);
+  setupCountdown(); setupFooterCta(); setupSectionTracking();
+}
+
+/* ==================== 到達計測（各セクションに初到達したら1回だけ送信） ==================== */
+function setupSectionTracking(){
+  const targets = [
+    ['tadashi', document.getElementById('sec-tadashi')],
+    ['offer',   document.getElementById('sec-offer')],
+    ['ps',      document.getElementById('sec-ps')]
+  ].filter(([,el])=>el);
+  const seen = {};
+  function check(){
+    targets.forEach(([name, el])=>{
+      if(!seen[name] && el.getBoundingClientRect().top < window.innerHeight){
+        seen[name] = true;
+        track('section_view', {section: name});
+      }
+    });
+    if(targets.every(([n])=>seen[n])) window.removeEventListener('scroll', check);
+  }
+  window.addEventListener('scroll', check, {passive:true});
+  check();
+}
+
+/* ==================== 24時間カウントダウン＆期限切れ切替 ==================== */
+let cdTimer=null;
+function setupCountdown(){
+  const doneAt = Number(localStorage.getItem('shindan_done_at')||Date.now());
+  const deadline = doneAt + OFFER_HOURS*3600*1000;
+  function tick(){
+    const left = deadline - Date.now();
+    if(left<=0){ expireOffer(); clearInterval(cdTimer); return; }
+    const h=String(Math.floor(left/3600000)).padStart(2,'0');
+    const m=String(Math.floor(left%3600000/60000)).padStart(2,'0');
+    const s=String(Math.floor(left%60000/1000)).padStart(2,'0');
+    const txt=`${h}:${m}:${s}`;
+    const a=document.getElementById('cd-main'); if(a)a.textContent=txt;
+    const b=document.getElementById('f-cd'); if(b)b.textContent=txt;
+  }
+  tick(); cdTimer=setInterval(tick,1000);
+}
+function expireOffer(){
+  document.querySelectorAll('.offer-free').forEach(el=>el.classList.add('hidden'));
+  document.querySelectorAll('.offer-paid').forEach(el=>el.classList.remove('hidden'));
+  document.querySelectorAll('.offer-free-inline').forEach(el=>el.textContent="");
+  const fb=document.getElementById('f-btn'); if(fb)fb.textContent="相談について問い合わせる";
+}
+
+/* ==================== 追従フッターCTA（⑦以降で出現） ==================== */
+function setupFooterCta(){
+  const target=document.getElementById('sec-tadashi');
+  const fc=document.getElementById('footer-cta');
+  if(!target||!fc)return;
+  function check(){
+    if(target.getBoundingClientRect().top < window.innerHeight){
+      fc.classList.add('show');
+      window.removeEventListener('scroll',check);
+    }
+  }
+  window.addEventListener('scroll',check,{passive:true});
+  check();
+}
+
+/* ==================== 再訪時：診断済みなら結果へ直行 ==================== */
+(function(){
+  try{
+    const t=localStorage.getItem('shindan_type');
+    if(t && TYPES[t]) showResult(t);
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
